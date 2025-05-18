@@ -130,5 +130,3 @@ wait_for_all() 함수 | 작업 완료 대기 | MCP가 모든 작업이 끝날 �
 ## **3. 간단 한 줄 정리**
 - MCPExecutive는 MCP, MCT는 각 작업 단위 MTask를 나타내서 여러가지 작업을 동시에 실행+관리하는 MCP 구조를 아주 아주 단순 간단하게 코드롤 표현한 예제이다
 
-## 모르는 단어 개념 정리
-_JSON-RPC:JSON(JavaScript Object Notation)으로 인코딩된 원격 프로시저 호출(Remote Procedure Call) 방식입니다
