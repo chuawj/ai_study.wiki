@@ -167,16 +167,21 @@ nd**: `Using Respond to Webhook Node`
   * **Method**: POST
   * **URL**: `https://api.groq.com/openai/v1/chat/completions`
   * **Headers**:
-
     * `Authorization`: `Bearer <YOUR_GROQ_API_KEY>`
     * `Content-Type`: `application/json`
   * **Body**:
 
     ```json
     {
-      "model": "mixtral-8x7b-32768",
-      "messages": "={{$json.messages}}"
-    }
+      "model": "llama3-70b-8192",
+      "messages": [
+       {
+         "role": "user",
+          "content": "{{ $json.message }}"
+        }
+        ],
+      "temperature": 0.7
+       }
     ```
   * **Response Format**: JSON
 
@@ -192,17 +197,176 @@ nd**: `Using Respond to Webhook Node`
 
 ---
 
-##  5단계: 워크플로우 실행 및 테스트-오류 고치는중
+##  5단계: 워크플로우 실행 및 테스트
 
 ### 5-1. 워크플로우 저장 후 **활성화 (Activate)**
 
 ### 5-2. CURL 또는 Postman으로 테스트 요청
 
 ```bash
-curl -X POST http://localhost:5678/webhook-test/webhook/chat \
-  -H "Content-Type: application/json" \
-  -d "{\"message\": \"안녕, 너는 누구야?\"}"
+curl -X POST http://localhost:5678/webhook-test/webhook/chat_llama3.1 -H "Content-Type: application/json" -d "{\"message\": \"안녕, 너는 누구야?\"}"
 ```
+### 5-3. 출력 결과확인
 
+```cmd
+[{"id":"chatcmpl-bbc84fdd-e7e9-4cf6-a4cd-83a4e977324d","object":"chat.completion","created":1747916165,"model":"llama3-70b-8192","choices":[{"index":0,"message":{"role":"assistant","content":"It seems like you haven't typed anything. Please feel free to ask a question, share your thoughts, or start a conversation. I'm here to listen and assist you!"},"logprobs":null,"finish_reason":"stop"}],"usage":{"queue_time":0.2201826,"prompt_tokens":10,"prompt_time":0.000141518,"completion_tokens":36,"completion_time":0.164918964,"total_tokens":46,"total_time":0.165060482},"usage_breakdown":{"models":null},"system_fingerprint":"fp_dd4ae1c591","x_groq":{"id":"req_01jvvyr4dpem988e3y6n69m7sj"}}]
+```
+### 1,주요필드 설명
+```json
+{
+  "id": "chatcmpl-bbc84fdd-e7e9-4cf6-a4cd-83a4e977324d",
+  "object": "chat.completion",
+  "created": 1747916165,
+  "model": "llama3-70b-8192",
+  "choices": [...],
+  "usage": {...},
+  "system_fingerprint": "fp_dd4ae1c591",
+  "x_groq": {"id": "req_01jvvyr4dpem988e3y6n69m7sj"}
+}
+```
+- id: 이번 요청에 대한 고유 ID
 
+- object: API 객체 종류 (chat.completion = 채팅 완성)
 
+- created: 응답 생성 시점(타임스탬프)
+
+- model: 사용한 모델 이름 (llama3-70b-8192)
+
+- choices: 모델이 생성한 답변 목록 (통상 1개)
+
+- usage: 토큰 사용량 및 처리 시간
+
+- system_fingerprint: 내부 식별용 데이터
+
+- x_groq: Groq API 요청 ID
+### 2,choices 배열 (모델 답변)
+```json
+"choices": [
+  {
+    "index": 0,
+    "message": {
+      "role": "assistant",
+      "content": "It seems like you haven't typed anything. Please feel free to ask a question, share your thoughts, or start a conversation. I'm here to listen and assist you!"
+    },
+    "logprobs": null,
+    "finish_reason": "stop"
+  }
+]
+```
+- index: 응답 번호 (첫 번째 답변)
+
+- message.role: 답변 주체 ("assistant" 즉 AI)
+
+- message.content: 실제 AI가 생성한 텍스트 응답
+
+- logprobs: 확률 로그 (여기선 null)
+
+- finish_reason: 답변 완료 이유 ("stop" = 정상 종료)
+### 3,usage(사용량 정보)
+```json
+"usage": {
+  "queue_time": 0.2201826,
+  "prompt_tokens": 10,
+  "prompt_time": 0.000141518,
+  "completion_tokens": 36,
+  "completion_time": 0.164918964,
+  "total_tokens": 46,
+  "total_time": 0.165060482
+}
+```
+-queue_time: 요청 대기 시간 (초)
+
+-prompt_tokens: 입력 토큰 수
+
+-completion_tokens: 생성된 토큰 수
+
+-total_tokens: 총 토큰 수 (입력+출력)
+
+- 각종 처리 시간: 초 단위 처리 시간
+
+***
+
+## 6. 나를 무진장 괴롭혔던 에러들
+### 1,Webhook 노드 설정 오류
+
+**에러 메시지:**
+
+`Webhook node not correctly configured`
+`Set the “Respond” parameter to “Using Respond to Webhook Node” or remove the Respond to Webhook node`
+### 원인 
+* Webhook 노드의 **Resond 옵션**이 다른 노드와 충돌하거나 제대로 설정되어 있지 않음
+* Webhook 노드의 `responesNode`모드로 설정했으면,반드시 **Respond to Webhook 노드**를 붙여줘야 함.
+
+### 해결방법
+* Webhook 노드에서 Respond 옵션을 `"Using Respond to Webhook Node"`로 설정하거나
+* Respond to Webhook 노드를 삭제하고 Webhook 노드 Respond 옵션을 `"On Received"` 같은 다른 옵션으로 변경
+
+***
+### 2. HTTP Request 노드 - 인증 실패 (401 에러)
+**에러 메시지:**
+`Authorization failed - please check your credentials`
+`Invalid API Key`
+### 원인
+* API Key가 틀리거나, 환경변수/헤더에 올바르게 설정되어 있지 않음.
+
+### 해결법
+
+* Groq API 키를 정확히 확인하고,
+* HTTP Request 노드의 Headers에
+
+  ```json
+  {
+    "Authorization": "Bearer YOUR_GROQ_API_KEY",
+    "Content-Type": "application/json"
+  }
+  ```
+와 같이 정확하게 입력하기(*공백이나 오타 확인하기)
+
+***
+
+## 3. Edit Fields (Set 노드) 에러
+
+**에러 메시지:**
+`The 'JSON Output' in item 0 does not contain a valid JSON object`
+### 해결법
+
+* Edit Fields 노드에서 설정하는 값이 반드시 **유효한 JSON 객체** 또는 기본 타입(문자열, 숫자)인지 확인
+* 만약 파이썬 코드에서 데이터를 받아서 Set 노드로 넘긴다면,
+  출력 포맷이 아래처럼 꼭 JSON 형식으로 넘겨야함:
+
+  ```json
+  [
+    {
+      "json": {
+        "response": "응답 텍스트"
+      }
+    }
+  ]
+  ```
+* 필요하면 Code 노드에서 출력 형식부터 맞춰주고, Set 노드는 가공 용도로만 사용
+
+***
+## 4. n8n 내부 코드에서 `$json` 혹은 `items` 인식 불가
+
+**에러 메시지:**
+`Cannot find name '$json'`
+`$json is only available in 'Run Once for Each Item' mode.`
+
+### 원인
+
+* 코드 노드에서 `$json` 변수를 바로 쓸 수 없거나, 노드 실행 모드가 잘못됨.
+
+### 해결법
+
+* JavaScript 코드에서는 `items` 배열을 사용해야 하고, 각 아이템의 JSON 데이터는 `items[i].json` 형태로 접근
+* Python Function 노드 사용 시, `items`가 입력값 리스트임을 가정하고 적절히 코드 작성
+
+***
+## 에러 요약
+
+| 문제                       | 주요 원인                  | 고치는 방법                                   |
+| ------------------------ | ---------------------- | ---------------------------------------- |
+| Webhook 노드 설정 오류         | Respond 옵션 설정 불일치      | Respond 옵션 재설정, Respond to Webhook 노드 확인 |
+| HTTP Request 인증 실패 (401) | API 키 오류               | API 키 재확인, 헤더 재설정                        |
+| Set 노드 JSON Output 에러    | 잘못된 JSON 형식 입력         | JSON 출력 형식 확인 및 코드 노드 출력 포맷 맞춤           |
+| `$json` 또는 `items` 인식 문제 | 잘못된 변수 사용, 실행 모드 문제    | 올바른 변수 접근법 사용, 실행 모드 확인                  |
