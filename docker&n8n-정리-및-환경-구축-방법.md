@@ -189,11 +189,11 @@ docker run -d \
 
 ---
 
-##  5단계: 워크플로우 실행 및 테스트
+##  5단계: 워크플로우 실행 및 테스트-오류가 고치는중
 
 ### 5-1. 워크플로우 저장 후 **활성화 (Activate)**
 
-### 5-2. CURL 또는 Postman으로 테스트 요청- 오류가 있어 수정중
+### 5-2. CURL 또는 Postman으로 테스트 요청
 
 ```bash
 curl -X POST http://localhost:5678/webhook-test/webhook/chat \
