@@ -124,15 +124,18 @@ docker run -d \
 ---
 
 ## 2단계: n8n Webhook 워크플로우 구성
-
 ### 2-1. Webhook 노드 추가
+
+![스크린샷 2025-05-22 133914](https://github.com/user-attachments/assets/62ab3748-07ec-4642-b50e-20169d1e24d5)
 
 * 노드명: `Webhook`
 * 설정:
 
   * **HTTP Method**: `POST`
   * **Path**: `webhook/chat` (또는 원하는 경로)
-  * **Respond**: `Using Respond to Webhook Node`
+  * **Respo
+
+nd**: `Using Respond to Webhook Node`
 
 ### 2-2. JSON 메시지를 가공할 Edit Fields 노드
 
@@ -189,7 +192,7 @@ docker run -d \
 
 ---
 
-##  5단계: 워크플로우 실행 및 테스트-오류가 고치는중
+##  5단계: 워크플로우 실행 및 테스트-오류 고치는중
 
 ### 5-1. 워크플로우 저장 후 **활성화 (Activate)**
 
