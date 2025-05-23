@@ -261,6 +261,7 @@ curl -X POST http://localhost:5678/webhook-test/webhook/chat_llama3.1 -H "Conten
 
 - finish_reason: 답변 완료 이유 ("stop" = 정상 종료)
 ### 3,usage(사용량 정보)
+- 여기서 개인적으로 아쉬운 점은 llam3 버전 모델이 한국어를 못알아 듣는다는 점이 아쉽습니다 
 ```json
 "usage": {
   "queue_time": 0.2201826,
@@ -368,3 +369,5 @@ curl -X POST http://localhost:5678/webhook-test/webhook/chat_llama3.1 -H "Conten
 | HTTP Request 인증 실패 (401) | API 키 오류               | API 키 재확인, 헤더 재설정                        |
 | Set 노드 JSON Output 에러    | 잘못된 JSON 형식 입력         | JSON 출력 형식 확인 및 코드 노드 출력 포맷 맞춤           |
 | `$json` 또는 `items` 인식 문제 | 잘못된 변수 사용, 실행 모드 문제    | 올바른 변수 접근법 사용, 실행 모드 확인                  |
+
+
