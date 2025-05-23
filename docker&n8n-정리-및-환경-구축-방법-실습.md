@@ -132,7 +132,7 @@ docker run -d \
 
   * **HTTP Method**: `POST`
   * **Path**: `webhook/chat` (또는 원하는 경로)
-  * **Respo
+
 
 
 ### 2-2. JSON 메시지를 가공할 Edit Fields 노드
