@@ -34,7 +34,6 @@
 
 ## Docker로 n8n 실행하기 (환경설정)
 
-아래 명령어만 따라하면 바로 실행됩니다.
 
 ### 1. Docker 설치
 
@@ -135,7 +134,6 @@ docker run -d \
   * **Path**: `webhook/chat` (또는 원하는 경로)
   * **Respo
 
-nd**: `Using Respond to Webhook Node`
 
 ### 2-2. JSON 메시지를 가공할 Edit Fields 노드
 
