@@ -1,6 +1,5 @@
 # Apache란?
 - Apache HTTP는 웹사이트에 접속을 하려고 할때 필요한 정보를 보내주는 택배 기사와 같은 역활을 하는 프로그램입니다. 웹사이트의 파일들(텍스트,이미지,동영상등)을 사용자의 컴퓨터나 스마트폰으로 안전하도록 하는 프로그램이다
-
 # 아파치 HTTP 서버의 장단점
 ***
 | 장점                                 | 단점                                   | 유용한 점                                   |
@@ -9,8 +8,6 @@
 | 오랜 역사와 안정성                   | 특정 환경 (동시 접속 많을 때) 성능 이슈 | 웹 개발 학습에 활용                         |
 | 다양한 운영체제 지원 (윈도우, 리눅스, 맥 등) | 유지보수 필요 (업데이트, 설정 변경 등) | PHP 등 다른 기술과 연동 용이                |
 | 기능 확장 용이 (모듈 방식)           |                                        | 데이터베이스(DB) 연동 지원                  |
-
-
 ***
 # Apache HTTP 실습
 ## 1, 환경 설정을 위한 파일 다운로드 [Apache 다운로드 링크](https://www.apachelounge.com/download/)
@@ -79,3 +76,45 @@ httpd -k install
 
 ***
 # docker 아파치 실습
+## 아파치 이미지 다운로드
+- docker가 설치된 환경이나 터미널이나 명령 프롬프트를 열어 아파치 컨테이너를 다운로드 합니다
+```
+docker run -d -p 80:80 --name my-apache-container httpd
+```
+- 만약 httpd 이미지가 로컬에 없다고 해도 자동으로 다운로드 됩니다.
+-docker run 명령어를 사용하여 아파치 컨테이너를 실행합니다.이때 컴퓨터의 특정 포트와 컨테이너 내부의 아파치 포트(기본80)을 연결해야 외부에서 접속이 가능하다 
+- -d:컨테이너를 백그라운드로 실해
+- -p 80:80:사용자 컴퓨터의 80번 포트를 컨테이너릐 80번 포트와 연결합니다.이렇게 한다면 호스트의 http://localhost:80로 접속했을 때 컨테이너의 아파치 서버가 연결이 됩니다.혹시 80번 포트가 이미 연결되어 있다면 다른 포트 번호를 지정하는 것이 가능하다
+- --name my-apache-container:컨테이너에 이름을 지정합니다
+- httd:실행할 Docker 이미지 이름입니다.
+***
+# JSON이란?
+- JSON (JavaScript Object Notation)은 이름에서 알 수 있듯이 자바스크립트 객체 표현 방식에서 영감을 받아 만들어졌지만, 현재는 자바스크립트뿐만 아니라 대부분의 프로그래밍 언어에서 독립적으로 데이터를 교환하고 저장하는 표준 형식으로 널리 사용되고 있습니다.
+## json 문법
+```
+{
+  "employees": [
+    {
+      "name": "Surim",
+      "lastName": "Son"
+    },
+    {
+      "name": "Someone",
+      "lastName": "Huh"
+    },
+    {
+      "name": "Someone else",
+      "lastName": "Kim"
+    } 
+  ]
+}
+```
+- JSON 형식은 자바스크립트 객체와 마찬가지로 key / value가 존재할 수 있으며 key값이나 문자열은 항상 쌍따옴표를 이용하여 표기해야한다.
+- 객체, 배열 등의 표기를 사용할 수 있다.
+- 일반 자바스크립트의 객체처럼 원하는 만큼 중첩시켜서 사용할 수도 있다.
+- JSON형식에서는 null, number, string, array, object, boolean을 사용할 수 있다.
+
+***
+- **apache** -[참고 자료](https://httpd.apache.org/docs/2.4/ko/sitemap.html)
+- **apache_docker**-[참고자료](https://conservative-vector.tistory.com/entry/%EB%8F%84%EC%BB%A4%EC%97%90%EC%84%9C-%EC%95%84%ED%8C%8C%EC%B9%98-%EC%9B%B9-%EC%84%9C%EB%B2%84-%EC%8B%A4%ED%96%89%ED%95%98%EA%B8%B0)
+- **json** -[참고 자료](https://velog.io/@surim014/JSON%EC%9D%B4%EB%9E%80-%EB%AC%B4%EC%97%87%EC%9D%B8%EA%B0%80)
