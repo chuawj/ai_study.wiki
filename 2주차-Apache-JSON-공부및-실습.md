@@ -87,6 +87,17 @@ docker run -d -p 80:80 --name my-apache-container httpd
 - -p 80:80:사용자 컴퓨터의 80번 포트를 컨테이너릐 80번 포트와 연결합니다.이렇게 한다면 호스트의 http://localhost:80로 접속했을 때 컨테이너의 아파치 서버가 연결이 됩니다.혹시 80번 포트가 이미 연결되어 있다면 다른 포트 번호를 지정하는 것이 가능하다
 - --name my-apache-container:컨테이너에 이름을 지정합니다
 - httd:실행할 Docker 이미지 이름입니다.
+## docker 아파치에 html적용
+```
+docker run -d --name my-apache-container -p 80:80 -v "<html이 들어있는 폴더의 경로>":/usr/local/apache2/htdocs httpd
+```
+- -d: 컨테이너를 백그라운드로 실행합니다.
+- --name my-apache-container: 컨테이너 이름을 my-apache-container로 지정합니다. 원하시는 다른 이름으로 변경하셔도 됩니다.
+- -p 80:80: 호스트 컴퓨터의 80번 포트를 컨테이너의 80번 포트와 연결합니다. 이렇게 하면 웹 브라우저에서 localhost 또는 호스트 컴퓨터의 IP 주소로 접속했을 때 컨테이너의 웹 서버에 접근할 수 있습니다.
+- -v "<html이 들어있는 폴더 경로>":/usr/local/apache2/htdocs: 이 부분이 바로 Volume 마운트 설정입니다.
+
+- "<html이 들어있는 폴더 경로>": 콜론(:) 좌측에는 호스트 컴퓨터에 있는 폴더 경로를 입력합니다. 경로에 공백이 포함되어 있으므로 큰따옴표(")로 감싸주는 것이 좋습니다.
+- /usr/local/apache2/htdocs: 콜론(:) 우측에는 컨테이너 내부에서 해당 호스트 폴더를 연결할 경로를 입력합니다. Apache HTTPD 이미지의 기본 웹 루트 경로입니다
 ***
 # JSON이란?
 - JSON (JavaScript Object Notation)은 이름에서 알 수 있듯이 자바스크립트 객체 표현 방식에서 영감을 받아 만들어졌지만, 현재는 자바스크립트뿐만 아니라 대부분의 프로그래밍 언어에서 독립적으로 데이터를 교환하고 저장하는 표준 형식으로 널리 사용되고 있습니다.
